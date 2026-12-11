@@ -8,12 +8,12 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
-python = "3.13.*"
+python = ">=3.14.10,<3.15"
 flash-attn = ">=2.8.3,<3"
 xformers = ">=0.0.34,<0.0.35"
-pytorch = "2.11.*"
-cuda-cudart-dev = ">=13.4.92,<14"
+pytorch = ">=2.13.0,<3"
+cuda-cudart-dev = ">=13.5.76,<14"
 
 [pypi-dependencies]
-esm = ">=3.4.1.post1, <4"
-esmfold2-cli = { path = "." }
+esm = ">=3.5.1, <4"
+esmfold2-cli = { path = ".", editable = true }

@@ -21,8 +21,19 @@ def get_skip_ids_set(path):
         return {row[0] for row in reader}
 
 
-def get_model():
-    model = EsmFold2Model.from_pretrained("biohub/ESMFold2-Fast").cuda().eval()
+def get_model(esmc_precision=None):
+    # esmc_precision default has changed previously
+    kwargs = {}
+    if esmc_precision is not None:
+        kwargs["esmc_precision"] = esmc_precision
+    model = (
+        EsmFold2Model.from_pretrained("biohub/ESMFold2.1-Fast", **kwargs)
+        .cuda()
+        .eval()
+    )
+    model.set_kernel_backend(
+        "fused"
+    )  # optional: faster on anything over ~300 residues
     return model
 
 
@@ -37,7 +48,11 @@ def predict_structure(model, protein, **kwargs):
 
 
 def make_predictions(
-    fasta_path, out_dir, max_length=float("inf"), skip_completed=False
+    fasta_path,
+    out_dir,
+    max_length=float("inf"),
+    skip_completed=False,
+    esmc_precision=None,
 ):
     out_dir = Path(out_dir)
     out_dir.mkdir(exist_ok=True, parents=True)
@@ -51,10 +66,11 @@ def make_predictions(
         skip_ids_set = {}
         mode = "w"
 
-    model = get_model()
-    with open(fasta_path) as fasta_file, open(
-        data_path, mode, buffering=1, newline=""
-    ) as data_file:
+    model = get_model(esmc_precision=esmc_precision)
+    with (
+        open(fasta_path) as fasta_file,
+        open(data_path, mode, buffering=1, newline="") as data_file,
+    ):
         writer = csv.writer(data_file, delimiter="\t")
         if not skip_completed:
             writer.writerow(("seq_id", "plddt_mean", "ptm"))
@@ -100,6 +116,13 @@ def main():
         default=float("inf"),
     )
     parser.add_argument(
+        "--esmc-precision",
+        "-p",
+        type=str,
+        help="ESMC precision",
+        default=None,
+    )
+    parser.add_argument(
         "--skip-completed",
         "-s",
         action="store_true",
@@ -122,7 +145,9 @@ def main():
         args.out_dir,
         max_length=args.max_length,
         skip_completed=args.skip_completed,
+        esmc_precision=args.esmc_precision,
     )
+
 
 if __name__ == "__main__":
     main()
