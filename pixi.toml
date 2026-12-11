@@ -16,4 +16,4 @@ cuda-cudart-dev = ">=13.5.76,<14"
 
 [pypi-dependencies]
 esm = ">=3.5.1, <4"
-esmfold2-cli = { path = ".", editable = true }
+esmfold2-cli = { path = ".", editable = false }
