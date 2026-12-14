@@ -1,8 +1,12 @@
 FROM ghcr.io/prefix-dev/pixi:0.86.0 AS build
 
+ENV CONDA_OVERRIDE_CUDA=13
+
 # copy source code, pixi.toml and pixi.lock to the container
 WORKDIR /app
-COPY . .
+COPY pixi.toml .
+COPY pixi.lock .
+COPY esmfold2_cli/ .
 # install dependencies to `/app/.pixi/envs/default`
 # use `--locked` to ensure the lockfile is up to date with pixi.toml
 RUN pixi install --locked

@@ -2,8 +2,8 @@
 authors = ["Daniel Esteban Palma Igor <daniel.palma.i@ug.uchile.cl>"]
 channels = ["conda-forge", "bioconda"]
 name = "esmfold2-cli"
-platforms = [{ platform = "linux-64", cuda = "13" }]
 version = "0.1.0"
+platforms = [{ subdir = "linux-64", cuda = { driver = "13", arch = "8" } }]
 
 [tasks]
 
