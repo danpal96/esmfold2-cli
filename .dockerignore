@@ -1,0 +1,7 @@
+# exclude everything
+*
+# whitelist
+!esmfold2_cli/*.py
+!pyproject.toml
+!pixi.toml
+!pixi.lock

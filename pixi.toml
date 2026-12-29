@@ -13,6 +13,7 @@ flash-attn = ">=2.8.3,<3"
 xformers = ">=0.0.34,<0.0.35"
 pytorch = ">=2.13.0,<3"
 cuda-cudart-dev = ">=13.5.76,<14"
+gcc = ">=15.3.0,<15.4"
 
 [pypi-dependencies]
 esm = ">=3.5.1, <4"
